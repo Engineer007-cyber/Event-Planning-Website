@@ -1,0 +1,24 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build EMS",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/H P/Desktop/BA2A/AGILE METHOD/Project/Event-Planning-Website/EMS/EMS.sqlproj",
+				"/p:NetCoreBuild=true",
+				"/p:NETCoreTargetsPath=c:/Users/H P/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.9/BuildDirectory",
+				"/p:SystemDacpacsLocation=c:/Users/H P/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.9/BuildDirectory"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the EMS SQL project"
+		}
+	]
+}

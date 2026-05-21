@@ -14,16 +14,15 @@
     
     <header class="header">
             <nav class="navbar">
-                <a href="index.html" class="logo"> Festive</a>
+                <a href="index.php" class="logo"> Festive</a>
                 <ul class="menu">
                     <li class="item"><a href="#" class="link active">Home</a></li>
-                    <li class="item"><a href="#" class="link">Events</a></li>
-                    <li class="item"><a href="#" class="link">About</a></li>
-                    <li class="item"><a href="gallery.html" class="link">Gallery</a></li>
-                    <li class="item"><a href="#" class="link">Price</a></li>
-                    <li class="item"><a href="#" class="link">Contact</a></li>
+                    <li class="item"><a href="event.php" class="link">Events</a></li>
+                    <li class="item"><a href="about.php" class="link">About</a></li>
+                    <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
+                    <li class="item"><a href="contact.php" class="link">Contact</a></li>
                 </ul>
-                <a href="#" class="btn book-btn btn-primary">Book Event</a>
+                <a href="registration.php" class="btn book-btn btn-primary">Book Event</a>
                 <div class="media-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -113,7 +112,7 @@
                         <div class="event-card-content">
                             <h3>Corporate Events</h3>
                             <p>Professional conferences, seminars, and business gatherings that leave lasting impressions.</p>
-                            <a href="#" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="event.php#corporate-events" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="event-card">
@@ -121,7 +120,7 @@
                         <div class="event-card-content">
                             <h3>Weddings</h3>
                             <p>Elegant celebrations crafted to perfection, making your special day unforgettable.</p>
-                            <a href="#" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="event.php#wedding-celebrations" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="event-card">
@@ -129,7 +128,7 @@
                         <div class="event-card-content">
                             <h3>Exhibitions</h3>
                             <p>Dynamic trade shows and exhibitions designed to showcase your brand effectively.</p>
-                            <a href="#" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="event.php#exhibitions-shows" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="event-card">
@@ -137,7 +136,7 @@
                         <div class="event-card-content">
                             <h3>Concerts & Entertainment</h3>
                             <p>Spectacular live performances with state-of-the-art production and management.</p>
-                            <a href="#" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="event.php#concerts-entertainment" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -149,7 +148,7 @@
             <div class="container">
                 <h2>Ready to Create Something Amazing?</h2>
                 <p>Let's bring your event vision to life with our professional team and proven expertise</p>
-                <a href="contact.html" class="btn btn-primary">Get Started Today <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="contact.php" class="btn btn-primary">Get Started Today <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </section>
 
@@ -168,19 +167,19 @@
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="#">Events</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="event.php">Events</a></li>
+                    <li><a href="about.php">About Us</a></li>
+                    <li><a href="gallery.php">Gallery</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="#">Corporate Events</a></li>
-                    <li><a href="#">Weddings</a></li>
-                    <li><a href="#">Exhibitions</a></li>
-                    <li><a href="#">Concerts</a></li>
+                    <li><a href="event.php#corporate-events">Corporate Events</a></li>
+                    <li><a href="event.php#wedding-celebrations">Weddings</a></li>
+                    <li><a href="event.php#exhibitions-shows">Exhibitions</a></li>
+                    <li><a href="event.php#concerts-entertainment">Concerts</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -192,7 +191,7 @@
         </div>
         <div class="footer-bottom">
             <div class="container bottom-container">
-                <p>© 2025 Festive. All rights reserved.</p>
+                <p>© 2026 Festive. All rights reserved.</p>
                 <div class="footer-legal">
                     <a href="#">Terms & Conditions</a>
                     <a href="#">Refund Policy</a>
@@ -200,5 +199,6 @@
             </div>
         </div>
     </footer>
+    <script src="index.js"></script>
 </body>
 </html>

@@ -12,16 +12,15 @@
 <body>
     <header class="header">
              <nav class="navbar">
-                <a href="index.html" class="logo">Festive</a>
+                <a href="index.php" class="logo">Festive</a>
                 <ul class="menu">
-                    <li class="item"><a href="index.html" class="link">Home</a></li>
-                    <li class="item"><a href="#" class="link">Events</a></li>
-                    <li class="item"><a href="#" class="link">About</a></li>
-                    <li class="item"><a href="gallery.html" class="link active">Gallery</a></li>
-                    <li class="item"><a href="#" class="link">Price</a></li>
-                    <li class="item"><a href="#" class="link">Contact</a></li>
+                    <li class="item"><a href="index.php" class="link">Home</a></li>
+                    <li class="item"><a href="event.php" class="link">Events</a></li>
+                    <li class="item"><a href="about.php" class="link">About</a></li>
+                    <li class="item"><a href="gallery.php" class="link active">Gallery</a></li>
+                    <li class="item"><a href="contact.php" class="link">Contact</a></li>
                 </ul>
-                <a href="contact.html" class="btn btn-primary book-btn">Book Event</a>
+                <a href="contact.php" class="btn btn-primary book-btn">Book Event</a>
                 <div class="media-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -82,19 +81,19 @@
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="#">Events</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="event.php">Events</a></li>
+                    <li><a href="about.php">About Us</a></li>
+                    <li><a href="gallery.php">Gallery</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="#">Corporate Events</a></li>
-                    <li><a href="#">Weddings</a></li>
-                    <li><a href="#">Exhibitions</a></li>
-                    <li><a href="#">Concerts</a></li>
+                    <li><a href="event.php#corporate-events">Corporate Events</a></li>
+                    <li><a href="event.php#wedding-celebrations">Weddings</a></li>
+                    <li><a href="event.php#exhibitions-shows">Exhibitions</a></li>
+                    <li><a href="event.php#concerts-entertainment">Concerts</a></li>
                 </ul>
             </div>
             <div class="footer-col">
