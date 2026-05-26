@@ -20,7 +20,7 @@
                     <li class="item"><a href="gallery.php" class="link active">Gallery</a></li>
                     <li class="item"><a href="contact.php" class="link">Contact</a></li>
                 </ul>
-                <a href="contact.php" class="btn btn-primary book-btn">Book Event</a>
+                <a href="registration.php" class="btn btn-primary book-btn">Register</a>
                 <div class="media-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>

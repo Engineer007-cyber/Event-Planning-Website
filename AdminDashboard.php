@@ -1,5 +1,35 @@
-<!DOCTYPE php>
-<php lang="en">
+<?php 
+include 'config.php'; 
+
+// Fetch Statistics
+$total_events = $conn->query("SELECT COUNT(*) FROM event")->fetch_row()[0];
+$total_attendees = $conn->query("SELECT COUNT(*) FROM users WHERE Role='attendee'")->fetch_row()[0];
+$total_organizers = $conn->query("SELECT COUNT(*) FROM users WHERE Role='organizer'")->fetch_row()[0];
+$confirmed_bookings = $conn->query("SELECT COUNT(*) FROM booking WHERE Booking_Status='confirmed'")->fetch_row()[0];
+$total_bookings = $conn->query("SELECT COUNT(*) FROM booking")->fetch_row()[0];
+
+// Total Revenue from successful payments
+$revenue_query = $conn->query("SELECT SUM(Amount_Paid) FROM payment WHERE Payment_Status='Successful'");
+$total_revenue = $revenue_query->fetch_row()[0] ?? 0;
+
+// Percentage of Admiration (Success Rate)
+$admiration_percentage = ($total_bookings > 0) ? ($confirmed_bookings / $total_bookings) * 100 : 0;
+
+// Fetch Recent Notifications
+$admin_id = $_SESSION['User_Id'] ?? 0;
+$notifications = $conn->query("SELECT * FROM notification WHERE User_Id = $admin_id ORDER BY Created_at DESC LIMIT 5");
+
+// Fetch Recent Bookings
+$recent_bookings = $conn->query("
+    SELECT b.BookingID, u.Full_Name, e.Title as Event_Type, b.Booking_Date, b.Booking_Status 
+    FROM booking b 
+    JOIN users u ON b.User_Id = u.User_Id 
+    JOIN event e ON b.Event_Id = e.Event_Id 
+    ORDER BY b.Booking_Date DESC LIMIT 5
+");
+?>
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -166,7 +196,7 @@
         
         .section-header h2 {
             font-size: 1.5rem;
-            color: rgba(13, 32, 95, 0.7);
+            color: rgba(13, 32, 107, 0.7);
         }
         
         .data-table {
@@ -238,6 +268,51 @@
             color: #F44336;
         }
         
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(13, 32, 95, 0.02);
+            border-radius: 10px;
+            border-left: 4px solid coral;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 127, 80, 0.1);
+            color: coral;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .notification-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: rgba(13, 32, 95, 0.8);
+        }
+        
+        .notification-content p {
+            color: gray;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
         .action-btn:hover {
             transform: translateY(-2px);
         }
@@ -285,7 +360,7 @@
                 <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
                 <li class="item"><a href="contact.php" class="link">Contact</a></li>
             </ul>
-            <a href="AdminDashboard.php" class="btn book-btn btn-primary">Admin Dashboard</a>
+
             <div class="media-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -312,8 +387,8 @@
             <div class="dashboard-header">
                 <h1>Admin Dashboard</h1>
                 <div class="user-info">
-                    <span>Welcome, Admin</span>
-                    <div class="user-avatar">A</div>
+                    <span>Welcome, <?php echo isset($_SESSION['Full_Name']) ? htmlspecialchars($_SESSION['Full_Name']) : 'Admin'; ?></span>
+                    <div class="user-avatar"><?php echo isset($_SESSION['Full_Name']) ? strtoupper(substr($_SESSION['Full_Name'], 0, 1)) : 'A'; ?></div>
                 </div>
             </div>
 
@@ -323,7 +398,7 @@
                         <i class="fa-solid fa-calendar-check"></i>
                     </div>
                     <div class="stat-info">
-                        <h3>156</h3>
+                        <h3><?php echo number_format($total_events); ?></h3>
                         <p>Total Events</p>
                     </div>
                 </div>
@@ -332,8 +407,8 @@
                         <i class="fa-solid fa-users"></i>
                     </div>
                     <div class="stat-info">
-                        <h3>1,245</h3>
-                        <p>Total Users</p>
+                        <h3><?php echo number_format($total_attendees); ?></h3>
+                        <p>Total Attendees</p>
                     </div>
                 </div>
                 <div class="stat-card">
@@ -341,7 +416,7 @@
                         <i class="fa-solid fa-check-circle"></i>
                     </div>
                     <div class="stat-info">
-                        <h3>89</h3>
+                        <h3><?php echo number_format($confirmed_bookings); ?></h3>
                         <p>Confirmed Bookings</p>
                     </div>
                 </div>
@@ -350,8 +425,27 @@
                         <i class="fa-solid fa-dollar-sign"></i>
                     </div>
                     <div class="stat-info">
-                        <h3>$52K</h3>
+                        <h3>$<?php echo number_format($total_revenue / 1000, 1); ?>K</h3>
                         <p>Revenue</p>
+                    </div>
+                </div>
+                <!-- Organizers & Admiration Stat Row -->
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3><?php echo number_format($total_organizers); ?></h3>
+                        <p>Total Organizers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon coral">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3><?php echo number_format($admiration_percentage, 1); ?>%</h3>
+                        <p>Admiration Rate</p>
                     </div>
                 </div>
             </div>
@@ -373,68 +467,55 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>#EVT001</td>
-                            <td>John Smith</td>
-                            <td>Wedding</td>
-                            <td>2026-06-15</td>
-                            <td><span class="status-badge confirmed">Confirmed</span></td>
-                            <td>
-                                <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
-                                <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#EVT002</td>
-                            <td>Sarah Johnson</td>
-                            <td>Corporate Event</td>
-                            <td>2026-07-20</td>
-                            <td><span class="status-badge pending">Pending</span></td>
-                            <td>
-                                <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
-                                <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#EVT003</td>
-                            <td>Michael Brown</td>
-                            <td>Concert</td>
-                            <td>2026-08-10</td>
-                            <td><span class="status-badge confirmed">Confirmed</span></td>
-                            <td>
-                                <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
-                                <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#EVT004</td>
-                            <td>Emily Davis</td>
-                            <td>Exhibition</td>
-                            <td>2026-09-05</td>
-                            <td><span class="status-badge cancelled">Cancelled</span></td>
-                            <td>
-                                <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
-                                <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#EVT005</td>
-                            <td>David Wilson</td>
-                            <td>Wedding</td>
-                            <td>2026-10-12</td>
-                            <td><span class="status-badge pending">Pending</span></td>
-                            <td>
-                                <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
-                                <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
-                            </td>
-                        </tr>
+                        <?php if ($recent_bookings && $recent_bookings->num_rows > 0): ?>
+                            <?php while ($row = $recent_bookings->fetch_assoc()): ?>
+                                <tr>
+                                    <td>#<?php echo str_pad($row['BookingID'], 3, '0', STR_PAD_LEFT); ?></td>
+                                    <td><?php echo htmlspecialchars($row['Full_Name']); ?></td>
+                                    <td><?php echo htmlspecialchars($row['Event_Type']); ?></td>
+                                    <td><?php echo date('Y-m-d', strtotime($row['Booking_Date'])); ?></td>
+                                    <td><span class="status-badge <?php echo $row['Booking_Status']; ?>"><?php echo ucfirst($row['Booking_Status']); ?></span></td>
+                                    <td>
+                                        <button class="action-btn view"><i class="fa-solid fa-eye"></i></button>
+                                        <button class="action-btn edit"><i class="fa-solid fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: gray;">No bookings found</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>Recent Notifications</h2>
+                    <a href="#" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Mark All Read</a>
+                </div>
+                <div class="notifications-list">
+                    <?php if ($notifications && $notifications->num_rows > 0): ?>
+                        <?php while ($notif = $notifications->fetch_assoc()): ?>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4><?php echo htmlspecialchars($notif['Title']); ?></h4>
+                                    <p><?php echo htmlspecialchars($notif['Message']); ?></p>
+                                    <span class="notification-time"><?php echo date('M d, Y h:i A', strtotime($notif['Created_at'])); ?></span>
+                                </div>
+                            </div>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <div style="text-align: center; padding: 20px; color: gray;">
+                            No new notifications
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <div class="dashboard-section">
@@ -452,4 +533,4 @@
 
     <script src="index.js"></script>
 </body>
-</php>
+</html>

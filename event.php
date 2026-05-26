@@ -14,7 +14,7 @@
 
     <header class="header">
              <nav class="navbar">
-                <a href="index.php class="logo">Festive</a>
+                <a href="index.php" class="logo">Festive</a>
                 <ul class="menu">
                     <li class="item"><a href="index.php" class="link">Home</a></li>
                     <li class="item"><a href="event.php" class="link active">Events</a></li>
@@ -22,7 +22,7 @@
                     <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
                     <li class="item"><a href="contact.php" class="link">Contact</a></li>
                 </ul>
-                <a href="registration.php" class="btn book-btn btn-primary">Book Event</a>
+                <a href="registration.php" class="btn book-btn btn-primary">Register</a>
                 <div class="media-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>

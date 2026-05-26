@@ -21,7 +21,7 @@
                     <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
                     <li class="item"><a href="contact.php" class="link active">Contact</a></li>
                 </ul>
-                <a href="registration.php" class="btn book-btn btn-primary">Book Event</a>
+                <a href="registration.php" class="btn book-btn btn-primary">Register</a>
                 <div class="media-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -60,15 +60,7 @@
                         </form>
                     </div>
                     <div class="contact-map">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.3499259124!2d-73.98791992336681!3d40.75432243555985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9e4a36921%3A0x959a4103b333a275!2sEmpire%20State%20Building!5e0!3m2!1sen!2sin!4v1729016182189!5m2!1sen!2sin" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.9857153563826!2d11.555295873533195!3d3.8131652487150993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bdac4e998717f%3A0xe68aa93952495cc3!2sIAI%20Cameroun%20(Centre%20d&#39;Excelence%20Technologique%20Paul%20Biya)!5e0!3m2!1sen!2sin!4v1779394721603!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>

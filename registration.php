@@ -1,6 +1,88 @@
-<?php include 'config.php'; ?>
+<?php 
+include 'config.php'; 
 
+$message = '';
+$messageType = ''; // 'error' or 'success'
 
+// Handle Login
+if(isset($_POST['login'])) {
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
+
+    $stmt = $conn->prepare("SELECT * FROM Users WHERE Email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $user = $result->fetch_assoc();
+        if(password_verify($password, $user['Password'])) {
+            $_SESSION['User_id'] = $user['User_Id'];
+            $_SESSION['Role'] = $user['Role'];
+            $_SESSION['Full_Name'] = $user['Full_Name'];
+
+            if ($user['Role'] === 'admin') {
+                header("Location: AdminDashboard.php");
+                exit();
+            } else if ($user['Role'] === 'organizer') {
+                header("Location: OrganizerDashboard.php");
+                exit();
+            }
+            header("Location: Booking.php");
+            exit();
+        } else {
+            $message = "Invalid email or password.";
+            $messageType = "error";
+        }
+    } else {
+        $message = "User not found. Please create an account.";
+        $messageType = "error";
+    }
+}
+
+// Handle Signup
+if(isset($_POST['signup'])){
+    $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
+    $phone = trim($_POST['phone']);
+    $password = $_POST['password'];
+    $confirm_password = $_POST['confirm_password'];
+
+    if($password !== $confirm_password){
+        $message = "Passwords do not match!";
+        $messageType = "error";
+    } else {
+        $stmt = $conn->prepare("SELECT * FROM Users WHERE Email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $checkResult = $stmt->get_result();
+
+        if($checkResult->num_rows > 0){
+            $message = "Email already exists!";
+            $messageType = "error";
+        } else {
+            // Workaround for User_Id not being AUTO_INCREMENT: get the next ID
+            $idResult = $conn->query("SELECT MAX(User_Id) as max_id FROM Users");
+            $nextId = 1;
+            if ($idRow = $idResult->fetch_assoc()) {
+                $nextId = $idRow['max_id'] + 1;
+            }
+
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $conn->prepare("INSERT INTO Users (User_Id, Full_Name, Email, Phone, Password, Role) VALUES (?, ?, ?, ?, ?, 'attendee')");
+            $stmt->bind_param("issss", $nextId, $username, $email, $phone, $hashed_password);
+
+            if($stmt->execute()){
+                $message = "Registration successful! You can now login.";
+                $messageType = "success";
+            } else {
+                $message = "Error: " . $stmt->error;
+                $messageType = "error";
+            }
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -279,7 +361,6 @@
                 <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
                 <li class="item"><a href="contact.php" class="link">Contact</a></li>
             </ul>
-            <a href="registration.php" class="btn book-btn btn-primary">Login / Sign Up</a>
             <div class="media-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -305,7 +386,13 @@
                 </div>
 
                 <!-- Login Form -->
-                <form class="auth-form active" id="login-form">
+                <form class="auth-form active" id="login-form" method="POST">
+                    <?php if($message && $messageType == 'error'): ?>
+                        <div class="alert" style="color: #f87171; margin-bottom: 20px; text-align: center; font-size: 0.9rem;"><?php echo $message; ?></div>
+                    <?php elseif($message && $messageType == 'success'): ?>
+                        <div class="success" style="color: #4ade80; margin-bottom: 20px; text-align: center; font-size: 0.9rem;"><?php echo $message; ?></div>
+                    <?php endif; ?>
+                    
                     <label for="login-email"><i class="fa-solid fa-envelope"></i>Email</label>
                     <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
                     <label for="login-password"><i class="fa-solid fa-key"></i>Password</label>
@@ -317,13 +404,13 @@
                         </label>
                         <a href="#" class="forgot-password">Forgot Password?</a>
                     </div>
-                    <button type="submit" class="auth-submit">Login</button>
+                    <button type="submit" name="login" class="auth-submit">Login</button>
                 </form>
 
                 <!-- Sign Up Form -->
-                <form class="auth-form" id="signup-form">
+                <form class="auth-form" id="signup-form" method="POST">
                     <label for="signup-name"><i class="fa-solid fa-user"></i>Full Name</label>
-                    <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+                    <input type="text" id="signup-name" name="username" placeholder="Enter your full name" required>
                     <label for="signup-email"><i class="fa-solid fa-envelope"></i>Email</label>
                     <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
                     <label for="signup-phone"><i class="fa-solid fa-phone"></i>Phone Number</label>
@@ -331,8 +418,8 @@
                     <label for="signup-password"><i class="fa-solid fa-key"></i>Password</label>
                     <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
                     <label for="signup-confirm-password"><i class="fa-solid fa-key"></i>Confirm Password</label>
-                    <input type="password" id="signup-confirm-password" name="confirm-password" placeholder="Confirm your password" required>
-                    <button type="submit" class="auth-submit">Create Account</button>
+                    <input type="password" id="signup-confirm-password" name="confirm_password" placeholder="Confirm your password" required>
+                    <button type="submit" name="signup" class="auth-submit">Create Account</button>
                 </form>
 
                 <div class="auth-divider">
@@ -378,86 +465,16 @@
             });
         });
 
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Login functionality would be implemented here');
-        });
-
         document.getElementById('signup-form').addEventListener('submit', (e) => {
-            e.preventDefault();
             const password = document.getElementById('signup-password').value;
             const confirmPassword = document.getElementById('signup-confirm-password').value;
 
             if (password !== confirmPassword) {
+                e.preventDefault();
                 alert('Passwords do not match!');
                 return;
             }
-            alert('Sign up functionality would be implemented here');
         });
     </script>
 </body>
 </html>
-
-<?php
-    if(isset($_POST['login'])) {
-        $email = $_POST['email'];
-        $password = $_POST['password'];
-
-        $sql = "SELECT * FROM Users WHERE email='$email'";
-        $result = $conn->query($sql);
-
-        if ($result->num_rows > 0) {
-            $user = $result->fetch_assoc();
-            if(password_verify($password, $user['password'])) {
-                $_SESSION['user_id'] = $user['user_id'];
-                $_SESSION['role'] = $user['role'];
-
-                if ($user['role'] === 'admin') {
-                    header("Location: AdminDashboard.php");
-                    exit();
-                }
-
-                header("Location: index.php");
-                exit();
-            } else {
-                echo "<div class='notice' style='color:#f87171;border-color:#dc2626;'>Invalid email or password.</div>";
-            }
-        } else {
-            echo "<div class='notice' style='color:#f87171;border-color:#dc2626;'>User not found. <a href='signup.php'>Create account</a></div>";
-        }
-    }
-?>
-
-
-<?php
-    if(isset($_POST['signup'])){
-        $username = trim($_POST['username']);
-        $email = trim($_POST['email']);
-        $password = $_POST['password'];
-        $confirm_password = $_POST['confirm_password'];
-
-        if($password !==$confirm_password){
-            echo '<div class="alert">Passwords do not match!</div>';
-            exit();
-        }
-
-        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if($result->num_rows > 0){
-            echo '<div class="alert">Email already exists!</div>';
-            exit();
-        }
-        $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
-        $stmt->bind_param("sss", $username, $email, $hashed_password);
-
-        if($stmt->execute()){
-            echo '<div class="success">Registration successful! You can now <a href="login.php">login</a>.</div>';
-        } else {
-            echo '<div class="alert">Error: ' . $stmt->error . '</div>';
-        }
-    }
-?>

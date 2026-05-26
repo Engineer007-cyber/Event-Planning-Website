@@ -1,5 +1,6 @@
-<!DOCTYPE php>
-<phplang="en">
+<?php include 'config.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -339,7 +340,7 @@
                 <li class="item"><a href="gallery.php" class="link">Gallery</a></li>
                 <li class="item"><a href="contact.php" class="link">Contact</a></li>
             </ul>
-            <a href="ClientDashboard.php" class="btn book-btn btn-primary">Client Dashboard</a>
+            <a href="Booking.php" class="btn book-btn btn-primary">Book Event</a>
             <div class="media-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -365,8 +366,8 @@
             <div class="dashboard-header">
                 <h1>Client Dashboard</h1>
                 <div class="user-info">
-                    <span>Welcome, John</span>
-                    <div class="user-avatar">J</div>
+                    <span>Welcome, <?php echo isset($_SESSION['Full_Name']) ? htmlspecialchars($_SESSION['Full_Name']) : 'Guest'; ?></span>
+                    <div class="user-avatar"><?php echo isset($_SESSION['Full_Name']) ? strtoupper(substr($_SESSION['Full_Name'], 0, 1)) : 'G'; ?></div>
                 </div>
             </div>
 
@@ -515,4 +516,4 @@
 
     <script src="index.js"></script>
 </body>
-</php>
+</html>
